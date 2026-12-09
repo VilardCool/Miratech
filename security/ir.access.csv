@@ -1,0 +1,7 @@
+id,name,model_id,group_id/id,operation,domain
+access_delta_elimination,delta.elimination,delta.elimination,account.group_account_manager,crud,
+access_delta_consol_report,delta.consol.report,delta.consol.report,account.group_account_manager,crud,
+access_delta_consol_line,delta.consol.line,delta.consol.line,account.group_account_manager,crud,
+rule_delta_elimination,Elimination: consolidation company only,delta.elimination,,crud,"[('company_id', 'in', company_ids)]"
+rule_delta_report,Consolidation report: consolidation company only,delta.consol.report,,crud,"[('company_id', 'in', company_ids)]"
+rule_delta_line,Consolidation line: consolidation company only,delta.consol.line,,crud,"[('report_id.company_id', 'in', company_ids)]"
