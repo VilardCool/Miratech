@@ -16,6 +16,7 @@ class DeltaElimination(models.Model):
     month = fields.Date(required=True)
     move_id = fields.Many2one('account.move', readonly=True, string="Elimination entry")
     signature = fields.Char(readonly=True)
+    line_ids = fields.One2many(related='move_id.line_ids', string="Entry lines", readonly=True)
     state = fields.Selection([('posted', 'Posted'), ('locked', 'Locked (reviewed)')], default='posted', required=True)
 
     @api.depends('month')
